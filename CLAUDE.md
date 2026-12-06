@@ -1,6 +1,6 @@
 # Blackburn Capital Partners: Homeowner Site
 
-Site for soflocashhomebuyers.com (Jim chose this domain on Nov 18, 2026; blackburncapitalpartners.com is not registered). Blackburn Capital Partners LLC (Florida) buys older single-family homes that need work, for cash, on its own or together with investment partners. Sister site to blackburn.capital (hotel acquisitions), which is a separate project. Never mix the two.
+Site for soflocashhomebuyers.com (Jim chose this domain on Nov 18, 2026; blackburncapitalpartners.com is not registered). Blackburn Capital Partners LLC (Florida) buys older single-family homes that need work, for cash, on its own or together with investment partners. Sister site to blackburn.capital, the main Blackburn Capital Partners site (all four property types). Separate code project; same OneFocus business since Dec 6, 2026.
 
 ## Stack
 - Astro 5, static output, one page: `src/pages/index.astro`
@@ -21,4 +21,4 @@ Site for soflocashhomebuyers.com (Jim chose this domain on Nov 18, 2026; blackbu
 - Keep the footer disclosure: buys as a principal, may assign to a partner as disclosed in the contract; Olga is a licensed Florida sales associate with The Keyes Company. Attorney to approve final wording.
 
 ## Leads
-Forms post to `https://www.onefocuscrm.com/api/forms/blackburn-capital-partners` (OneFocus business: Blackburn Capital Partners). Do NOT use `blackburn-capital`; that is the hotel site's business.
+Forms post to `https://www.onefocuscrm.com/api/forms/blackburn-capital-partners` (OneFocus business: Blackburn Capital Partners). blackburn.capital posts to this same business since the Dec 6, 2026 merge (the old `blackburn-capital` business is retired).
