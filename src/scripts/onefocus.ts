@@ -21,7 +21,7 @@ export function wireForms(): void {
         const r = await fetch(ENDPOINT, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify(out),
+          body: JSON.stringify(Object.assign(out, { _ms: Math.round(performance.now()) })),
         });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         form.reset();
