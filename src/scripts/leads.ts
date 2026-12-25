@@ -1,20 +1,20 @@
-// Sends website leads to OneFocus CRM (business: Blackburn Capital Partners, residential).
+// Sends website leads to the CRM (business: Blackburn Capital Partners, residential).
 // Do NOT point this at "blackburn-capital": that business belongs to blackburn.capital (hotels).
-const ENDPOINT = 'https://www.onefocuscrm.com/api/forms/blackburn-capital-partners';
+const ENDPOINT = 'https://go.blackburn.capital/api/forms/blackburn-capital-partners';
 
 declare global {
-  interface Window { OneFocus?: { attribution: () => unknown } }
+  interface Window { SiteLeads?: { attribution: () => unknown } }
 }
 
 export function wireForms(): void {
-  document.querySelectorAll<HTMLFormElement>('form[data-onefocus]').forEach((form) => {
+  document.querySelectorAll<HTMLFormElement>('form[data-offer-form]').forEach((form) => {
     const status = form.querySelector<HTMLElement>('.form-status');
     const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const out: Record<string, unknown> = { form: form.dataset.onefocus };
+      const out: Record<string, unknown> = { form: form.dataset.offerForm };
       new FormData(form).forEach((v, k) => { if (v !== '') out[k] = v; });
-      if (window.OneFocus) out._of = window.OneFocus.attribution();
+      if (window.SiteLeads) out._of = window.SiteLeads.attribution();
       const label = btn?.textContent ?? '';
       if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
       try {

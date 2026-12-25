@@ -19,7 +19,7 @@ const description = 'Sell your older home as it is. No repairs, no showings, no 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<script is:inline src="https://www.onefocuscrm.com/t.js" data-brand="blackburn-capital-partners" defer></script>
+<script is:inline src="https://go.blackburn.capital/t.js" data-brand="blackburn-capital-partners" defer></script>
 <style is:global>
 html { color-scheme: light only !important; background: #F7F3EA !important; scroll-behavior: smooth; }
 body { margin: 0; background: #F7F3EA !important; color: #23302A !important; -webkit-text-size-adjust: 100%; }
@@ -74,7 +74,7 @@ button[disabled] { opacity: 0.7; cursor: wait; }
 </div>
 </div>
 
-<form id="offer" data-onefocus="cash-offer" style="flex: 1 1 380px; max-width: 460px; background: #FFFFFF; color: #23302A; border-radius: 10px; padding: 32px; box-shadow: 0 24px 48px rgba(10, 30, 20, 0.25); display: flex; flex-direction: column; gap: 16px">
+<form id="offer" data-offer-form="cash-offer" style="flex: 1 1 380px; max-width: 460px; background: #FFFFFF; color: #23302A; border-radius: 10px; padding: 32px; box-shadow: 0 24px 48px rgba(10, 30, 20, 0.25); display: flex; flex-direction: column; gap: 16px">
 <div>
 <h2 style="margin: 0 0 6px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 26px; color: #163828">Get a fair cash offer</h2>
 <p style="margin: 0; font-size: 15px; color: #5A665F">Tell us where the house is. We'll call you within one business day.</p>
@@ -243,7 +243,7 @@ button[disabled] { opacity: 0.7; cursor: wait; }
 </div>
 
 <script>
-import { wireForms } from '../scripts/onefocus';
+import { wireForms } from '../scripts/leads';
 wireForms();
 </script>
 </body>
