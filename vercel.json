@@ -1,0 +1,3 @@
+{
+  "buildCommand": "npm run build && python3 seo-build/schema_fill.py dist && rm -rf seo-build"
+}
