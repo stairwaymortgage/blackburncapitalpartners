@@ -1,6 +1,26 @@
 ---
 const title = 'South Florida Cash Home Buyers | Blackburn Capital Partners';
 const description = 'Sell your older home as it is. No repairs, no showings, no commissions. A local, family-owned buyer in Fort Lauderdale. Get a written cash offer and close on your timeline.';
+
+// The questions on the page and in the FAQPage markup come from this one list.
+const faqs = [
+  { q: "How do you decide on your offer?", a: "We look at what similar homes nearby sold for after renovation, subtract the cost of the work and our costs to buy and hold, and show you the math." },
+  { q: "Who actually buys my house?", a: "You sign your contract with Blackburn Capital Partners. Depending on the property, we close on our own or with one of our investment partners, and the contract says so plainly. Your price, your terms and your closing date stay the same either way." },
+  { q: "Do I have to clean out the house?", a: "No. Take what matters to you and leave the rest. We handle it after closing." },
+  { q: "Are there any fees?", a: "You pay no commission to us, and we walk you through every cost line by line before you sign anything." },
+  { q: "What if I still owe on the mortgage?", a: "That's common. The title company pays off your loan at closing and you receive the rest." },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'Organization',
+    name: 'Blackburn Capital Partners', legalName: 'Blackburn Capital Partners LLC',
+    url: 'https://soflocashhomebuyers.com/', telephone: '+1-954-993-1625',
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -19,6 +39,7 @@ const description = 'Sell your older home as it is. No repairs, no showings, no 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
 <script is:inline src="https://go.blackburn.capital/t.js" data-brand="blackburn-capital-partners" defer></script>
 <style is:global>
 html { color-scheme: light only !important; background: #F7F3EA !important; scroll-behavior: smooth; }
@@ -200,11 +221,9 @@ button[disabled] { opacity: 0.7; cursor: wait; }
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6A35; font-weight: 700; margin-bottom: 12px">Questions</div>
 <h2 style="margin: 0 0 36px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 42px; line-height: 1.15; color: #163828">What sellers usually ask us</h2>
 <div style="display: flex; flex-direction: column">
-<div style="border-top: 1px solid #DCD3C0; padding: 26px 0"><h3 style="margin: 0 0 8px; font-size: 20px; color: #163828">How do you decide on your offer?</h3><p style="margin: 0; color: #4A564F">We look at what similar homes nearby sold for after renovation, subtract the cost of the work and our costs to buy and hold, and show you the math.</p></div>
-<div style="border-top: 1px solid #DCD3C0; padding: 26px 0"><h3 style="margin: 0 0 8px; font-size: 20px; color: #163828">Who actually buys my house?</h3><p style="margin: 0; color: #4A564F">You sign your contract with Blackburn Capital Partners. Depending on the property, we close on our own or with one of our investment partners, and the contract says so plainly. Your price, your terms and your closing date stay the same either way.</p></div>
-<div style="border-top: 1px solid #DCD3C0; padding: 26px 0"><h3 style="margin: 0 0 8px; font-size: 20px; color: #163828">Do I have to clean out the house?</h3><p style="margin: 0; color: #4A564F">No. Take what matters to you and leave the rest. We handle it after closing.</p></div>
-<div style="border-top: 1px solid #DCD3C0; padding: 26px 0"><h3 style="margin: 0 0 8px; font-size: 20px; color: #163828">Are there any fees?</h3><p style="margin: 0; color: #4A564F">You pay no commission to us, and we walk you through every cost line by line before you sign anything.</p></div>
-<div style="border-top: 1px solid #DCD3C0; border-bottom: 1px solid #DCD3C0; padding: 26px 0"><h3 style="margin: 0 0 8px; font-size: 20px; color: #163828">What if I still owe on the mortgage?</h3><p style="margin: 0; color: #4A564F">That's common. The title company pays off your loan at closing and you receive the rest.</p></div>
+{faqs.map((f, i) => (
+<div style={`border-top: 1px solid #DCD3C0;${i === faqs.length - 1 ? ' border-bottom: 1px solid #DCD3C0;' : ''} padding: 26px 0`}><h3 style="margin: 0 0 8px; font-size: 20px; color: #163828">{f.q}</h3><p style="margin: 0; color: #4A564F">{f.a}</p></div>
+))}
 </div>
 </section>
 
