@@ -317,6 +317,12 @@ def sitemap_paths(roots):
 def build(raw, rel, cfg, names, dry):
     """Returns (new_html or None, info)."""
     info = {'skip': None, 'added': [], 'bad': 0, 'path': served_path(rel, cfg)}
+    key = rel.replace(os.sep, '/')
+    if key in cfg.get('skip', []):
+        info['skip'] = 'private'
+        return None, info
+    if key in cfg.get('per_file', {}):
+        cfg = dict(cfg, **cfg['per_file'][key])  # one file served on its own domain
     low = raw.lower()
     if '<head' not in low or '</' not in low:
         info['skip'] = 'fragment'
